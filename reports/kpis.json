@@ -1,0 +1,10 @@
+{
+    "total_tickets": 5000,
+    "resolved_tickets": 3711,
+    "open_tickets": 510,
+    "pending_tickets": 779,
+    "sla_compliance_percent": 71.6,
+    "sla_breached_tickets": 1054,
+    "average_resolution_hours": 16.78,
+    "average_satisfaction": 2.95
+}

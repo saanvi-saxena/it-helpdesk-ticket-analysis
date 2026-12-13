@@ -1,0 +1,7 @@
+test_case,result
+No duplicate ticket IDs,PASS
+No missing required fields,PASS
+Valid priority values,PASS
+Satisfaction ratings between 1 and 5,PASS
+No negative resolution hours,PASS
+Python row count equals SQL row count,PASS

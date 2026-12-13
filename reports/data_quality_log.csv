@@ -1,0 +1,8 @@
+issue,rule_applied,rows_affected
+Duplicate ticket IDs,Kept the first record for each Ticket_ID,10
+Missing departments,Replaced missing values with Unknown,10
+Missing regions,Replaced missing values with Unknown,5
+Inconsistent category text,Removed extra spaces and standardized capitalization,10
+Invalid priority,Replaced invalid priorities with Medium,1
+Invalid satisfaction rating,Set ratings outside 1-5 to missing,1
+Negative resolution time,Set negative resolution hours to missing,1
