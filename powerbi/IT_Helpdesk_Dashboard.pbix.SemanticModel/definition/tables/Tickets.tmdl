@@ -1,0 +1,206 @@
+table Tickets
+	lineageTag: b36ddabe-805d-436e-bb7e-6c33f2979eb0
+
+	measure 'Total Tickets' = COUNTROWS(Tickets)
+		formatString: #,0
+		lineageTag: a844519b-cae6-4cbe-a309-7f2675f9b97e
+
+	measure 'Resolved Tickets' =
+			CALCULATE(
+			    [Total Tickets],
+			    Tickets[Status] = "Resolved"
+			)
+		formatString: #,0
+		lineageTag: 42617073-b291-416f-be9e-a4967f6015de
+
+	measure 'Open Tickets' =
+			CALCULATE(
+			    [Total Tickets],
+			    Tickets[Status] = "Open"
+			)
+		formatString: #,0
+		lineageTag: 495855a1-ed29-44a0-947b-89c28ee2a54f
+
+	measure 'Pending Tickets' =
+			CALCULATE(
+			    [Total Tickets],
+			    Tickets[Status] = "Pending"
+			)
+		formatString: #,0
+		lineageTag: 7b130882-5815-492a-8935-dc47f83b2d1b
+
+	measure 'SLA Met Tickets' =
+			CALCULATE(
+			    [Total Tickets],
+			    Tickets[Status] = "Resolved",
+			    Tickets[SLA_Status] = "Met"
+			)
+		formatString: #,0
+		lineageTag: 10291d69-b08c-4f72-bdd1-7c020e8fa617
+
+	measure 'SLA Breached Tickets' =
+			CALCULATE(
+			    [Total Tickets],
+			    Tickets[Status] = "Resolved",
+			    Tickets[SLA_Status] = "Breached"
+			)
+		formatString: #,0
+		lineageTag: ed554e06-7aae-40f2-bb20-0b6e67e6887b
+
+	measure 'SLA Compliance %' =
+			DIVIDE(
+			    [SLA Met Tickets],
+			    [SLA Met Tickets] + [SLA Breached Tickets],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6653849b-d5cd-4c15-a6d9-21b2fae4d2c1
+
+	measure 'Average Resolution Hours' =
+			CALCULATE(
+			    AVERAGE(Tickets[Resolution_Hours]),
+			    Tickets[Status] = "Resolved"
+			)
+		formatString: #,0.00
+		lineageTag: 964bcb86-975f-4827-a8ae-3d0328bbf197
+
+	measure 'Average Customer Satisfaction' =
+			CALCULATE(
+			    AVERAGE(Tickets[Satisfaction_Rating]),
+			    Tickets[Status] = "Resolved"
+			)
+		formatString: 0.00
+		lineageTag: cade86f9-04f5-4bb2-809d-8cbf27fc9024
+
+	column Ticket_ID
+		dataType: string
+		lineageTag: 796cbd46-8662-424a-a667-9c824ab791d5
+		summarizeBy: none
+		sourceColumn: Ticket_ID
+
+	column Created_At
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm
+		lineageTag: a71559b0-0a05-4773-bf51-20df26036b2f
+		summarizeBy: none
+		sourceColumn: Created_At
+
+		variation Variation
+			isDefault
+			relationship: 48698d6a-ab01-4364-947f-78e69bc5278f
+			defaultHierarchy: LocalDateTable_e0328d5d-89f6-4567-bffb-33ed96d94638.'Date Hierarchy'
+
+	column Resolved_At
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm
+		lineageTag: 1c603617-9801-4b6a-ab79-1299b5eacb86
+		summarizeBy: none
+		sourceColumn: Resolved_At
+
+		variation Variation
+			isDefault
+			relationship: e63a6983-cf10-4bc9-81d1-c5dec3d821b9
+			defaultHierarchy: LocalDateTable_715cc4f6-4bf2-4e15-8c89-ca4e9a3f550d.'Date Hierarchy'
+
+	column Department
+		dataType: string
+		lineageTag: 45a1ce2b-1bd8-43b2-aec9-1a500a82a333
+		summarizeBy: none
+		sourceColumn: Department
+
+	column Region
+		dataType: string
+		lineageTag: e2811370-642b-4c4d-8a2b-9acda89e296b
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Priority
+		dataType: string
+		lineageTag: cef1b507-8d09-4571-82c7-93845e0cae4c
+		summarizeBy: none
+		sourceColumn: Priority
+		sortByColumn: Priority_Sort
+
+	column Issue_Category
+		dataType: string
+		lineageTag: 0f19de05-ca59-4af6-a240-b76ba4a2d3f6
+		summarizeBy: none
+		sourceColumn: Issue_Category
+
+	column Assigned_Team
+		dataType: string
+		lineageTag: b61a8353-0401-48a2-8406-81b383eec45a
+		summarizeBy: none
+		sourceColumn: Assigned_Team
+
+	column Status
+		dataType: string
+		lineageTag: f2ffc8b9-0a18-4fc0-9379-56ad22ed036a
+		summarizeBy: none
+		sourceColumn: Status
+
+	column Resolution_Hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 407afd3a-f153-46c8-89c6-5d5e3532b874
+		summarizeBy: sum
+		sourceColumn: Resolution_Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLA_Hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 89f2d7b1-21af-4ecb-a730-3919040aa651
+		summarizeBy: sum
+		sourceColumn: SLA_Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLA_Status
+		dataType: string
+		lineageTag: 3c9ebf4f-c311-4d84-8f70-ae47f6f71be2
+		summarizeBy: none
+		sourceColumn: SLA_Status
+
+	column Satisfaction_Rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ef172cf-1679-4a60-8f3a-6eddfa309098
+		summarizeBy: sum
+		sourceColumn: Satisfaction_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column Created_Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 486d84e0-f805-4cea-a97c-6caf21709dcb
+		summarizeBy: none
+		sourceColumn: Created_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Priority_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ee8f2d73-c7d0-4c08-80c3-2ec06256297d
+		summarizeBy: sum
+		sourceColumn: Priority_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tickets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\SAANVI SAXENA\OneDrive\Desktop\IT-Helpdesk-Ticket-Analysis_2500320100960_Saanvi-Saxena\it-helpdesk-ticket-analysis\data\clean\helpdesk_tickets_cleaned.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Parsed Ints" = Table.TransformColumns(#"Promoted Headers", {{"SLA_Hours", each if _ = null or _ = "" then null else Int64.From(Number.FromText(_, "en-US")), Int64.Type}, {"Satisfaction_Rating", each if _ = null or _ = "" then null else Int64.From(Number.FromText(_, "en-US")), Int64.Type}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Parsed Ints",{{"Ticket_ID", type text}, {"Created_At", type datetime}, {"Resolved_At", type datetime}, {"Department", type text}, {"Region", type text}, {"Priority", type text}, {"Issue_Category", type text}, {"Assigned_Team", type text}, {"Status", type text}, {"Resolution_Hours", type number}, {"SLA_Status", type text}}, "en-US"),
+				    #"Added Created Date" = Table.AddColumn(#"Changed Type", "Created_Date", each DateTime.Date([Created_At]), type date),
+				    #"Added Priority Sort" = Table.AddColumn(#"Added Created Date", "Priority_Sort", each if [Priority] = "Critical" then 1 else if [Priority] = "High" then 2 else if [Priority] = "Medium" then 3 else 4, Int64.Type)
+				in
+				    #"Added Priority Sort"
+

@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Tickets"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Tickets
+ref table DateTable
+ref table DateTableTemplate_5d0bcb66-4251-423d-bacd-02040382d528
+ref table LocalDateTable_e0328d5d-89f6-4567-bffb-33ed96d94638
+ref table LocalDateTable_715cc4f6-4bf2-4e15-8c89-ca4e9a3f550d
+

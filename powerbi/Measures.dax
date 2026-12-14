@@ -1,0 +1,81 @@
+// ============================================================================
+// IT Help-Desk Ticket Analysis - NexaTech Solutions
+// Power BI Semantic Model DAX Measures & Calculated Table Definitions
+// Author: Saanvi Saxena | Roll No: 2500320100960 | B.Tech CSE | Section 24
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. CALCULATED DATE TABLE (Mark as Date Table on DateTable[Date])
+// ----------------------------------------------------------------------------
+DateTable =
+ADDCOLUMNS(
+    CALENDAR(
+        DATE(YEAR(MIN(Tickets[Created_At])), MONTH(MIN(Tickets[Created_At])), DAY(MIN(Tickets[Created_At]))),
+        DATE(YEAR(MAX(Tickets[Created_At])), MONTH(MAX(Tickets[Created_At])), DAY(MAX(Tickets[Created_At])))
+    ),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM yyyy"),
+    "YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+    "Quarter", "Q" & FORMAT([Date], "Q")
+)
+
+// Relationship: DateTable[Date] (1) -> Tickets[Created_Date] (*)
+
+// ----------------------------------------------------------------------------
+// 2. CORE KPI MEASURES (Table: Tickets)
+// ----------------------------------------------------------------------------
+
+Total Tickets =
+COUNTROWS(Tickets)
+
+Resolved Tickets =
+CALCULATE(
+    [Total Tickets],
+    Tickets[Status] = "Resolved"
+)
+
+Open Tickets =
+CALCULATE(
+    [Total Tickets],
+    Tickets[Status] = "Open"
+)
+
+Pending Tickets =
+CALCULATE(
+    [Total Tickets],
+    Tickets[Status] = "Pending"
+)
+
+SLA Met Tickets =
+CALCULATE(
+    [Total Tickets],
+    Tickets[Status] = "Resolved",
+    Tickets[SLA_Status] = "Met"
+)
+
+SLA Breached Tickets =
+CALCULATE(
+    [Total Tickets],
+    Tickets[Status] = "Resolved",
+    Tickets[SLA_Status] = "Breached"
+)
+
+SLA Compliance % =
+DIVIDE(
+    [SLA Met Tickets],
+    [SLA Met Tickets] + [SLA Breached Tickets],
+    0
+)
+
+Average Resolution Hours =
+CALCULATE(
+    AVERAGE(Tickets[Resolution_Hours]),
+    Tickets[Status] = "Resolved"
+)
+
+Average Customer Satisfaction =
+CALCULATE(
+    AVERAGE(Tickets[Satisfaction_Rating]),
+    Tickets[Status] = "Resolved"
+)

@@ -1,0 +1,68 @@
+table DateTable
+	lineageTag: 1d75a539-b472-4386-ac26-e754d7a2e095
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 04593336-2612-45b0-ab93-65a9a32f2eb8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c0a8bae1-562c-421c-afd4-75b8cb0dd7ff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8757811d-0aee-481f-bc46-a0a24e67c321
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+	column Month
+		dataType: string
+		lineageTag: 8448657b-9999-4377-b936-1667efc43ebb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: YearMonthSort
+
+	column YearMonthSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0aaa15d-3a6b-463a-ac16-c33c7ba446bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthSort]
+
+	column Quarter
+		dataType: string
+		lineageTag: 3564616e-13b8-49ed-bb94-21a1f88dd42b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	partition DateTable = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(
+				        DATE(YEAR(MIN(Tickets[Created_At])), MONTH(MIN(Tickets[Created_At])), DAY(MIN(Tickets[Created_At]))),
+				        DATE(YEAR(MAX(Tickets[Created_At])), MONTH(MAX(Tickets[Created_At])), DAY(MAX(Tickets[Created_At])))
+				    ),
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month", FORMAT([Date], "MMM yyyy"),
+				    "YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Quarter", "Q" & FORMAT([Date], "Q")
+				)
+

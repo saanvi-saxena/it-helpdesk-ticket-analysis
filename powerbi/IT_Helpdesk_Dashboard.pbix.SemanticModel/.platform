@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "IT_Helpdesk_Dashboard.pbix"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5aff4abb-f834-44f9-bcd2-216a567ef152"
+  }
+}
