@@ -9,7 +9,8 @@ An end-to-end IT Help-Desk data analytics and business intelligence project anal
 - **College:** ABES Engineering College (Academic Year: 2026–2027)
 - **Organization Context:** NexaTech Solutions *(academic simulation using a synthetic dataset)*
 - **GitHub Repository:** https://github.com/saanvi-saxena/it-helpdesk-ticket-analysis
-- **Live Streamlit Dashboard:** Pending manual `git push` and Streamlit Community Cloud authorization (`app/streamlit_app.py` verified locally)
+- **Live Streamlit Dashboard:** https://it-ticket-analysis.streamlit.app *(publicly deployed on Streamlit Community Cloud)*
+- **Final Project Report:** [`reports/IT_Helpdesk_Final_Report.docx`](reports/IT_Helpdesk_Final_Report.docx) | [`reports/IT_Helpdesk_Final_Report.pdf`](reports/IT_Helpdesk_Final_Report.pdf)
 
 ---
 
@@ -156,11 +157,12 @@ streamlit run app/streamlit_app.py
 
 ---
 
-## Deploying to Streamlit Community Cloud
+## Live Deployment (Streamlit Community Cloud)
 
-1. Commit and push local changes (`app/streamlit_app.py`, `requirements.txt`, `.streamlit/config.toml`, and project files) to `origin/main` on GitHub.
-2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with your GitHub account.
-3. Click **Create app**, select repository `saanvi-saxena/it-helpdesk-ticket-analysis`, branch `main`, and main file path `app/streamlit_app.py`, then click **Deploy**.
+- **Live Application URL:** https://it-ticket-analysis.streamlit.app
+- **Platform:** Streamlit Community Cloud (connected to `saanvi-saxena/it-helpdesk-ticket-analysis`, branch `main`)
+- **Entry Point:** `app/streamlit_app.py` (using dependencies in `requirements.txt` and theme configuration in `.streamlit/config.toml`)
+- **Updating the Live App:** Any changes committed and pushed to `origin/main` on GitHub automatically trigger a redeployment on Streamlit Community Cloud. If deploying from a fork, sign in to [Streamlit Community Cloud](https://share.streamlit.io/), select the repository/branch and `app/streamlit_app.py`, and click **Deploy**.
 
 ---
 
